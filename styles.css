@@ -1,0 +1,219 @@
+:root {
+  --bg: #17110d;
+  --bg-alt: #1f1712;
+  --panel: #261c16;
+  --panel-2: #32241c;
+  --text: #faf3eb;
+  --muted: #bfa99a;
+  --line: #3d2e24;
+  --salamander: #ff5a1f;
+  --salamander-glow: rgba(255, 90, 31, 0.45);
+  --mono: 'DM Mono', monospace;
+  --sans: 'Space Grotesk', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: linear-gradient(rgba(23, 17, 13, 0.88), rgba(23, 17, 13, 0.88)), url('bg.jpg');
+  background-repeat: repeat;
+  background-size: 200px;
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.site-shell {
+  max-width: 1600px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.topbar {
+  height: 82px;
+  padding: 0 7.2%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background-color: rgba(23, 17, 13, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--text);
+  font: 500 12px var(--mono);
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  font: 700 28px var(--sans);
+  letter-spacing: -.12em;
+}
+
+.brand-mark span, .accent {
+  color: var(--salamander);
+}
+
+.main-nav { display: flex; gap: 38px; }
+.main-nav a, .nav-cta {
+  font: 11px var(--mono);
+  color: #d6c5b8;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.main-nav a:hover, .nav-cta:hover, .text-link:hover {
+  color: var(--salamander);
+}
+
+.nav-cta {
+  border: 1px solid #594336;
+  padding: 11px 16px;
+}
+
+.nav-cta span {
+  color: var(--salamander);
+  margin-left: 14px;
+}
+
+.hero {
+  min-height: 690px;
+  padding: 105px 7.2% 70px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 5%;
+}
+
+.eyebrow {
+  font: 10px var(--mono);
+  letter-spacing: .14em;
+  color: var(--salamander);
+  margin: 0 0 26px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--salamander);
+  border-radius: 50%;
+  margin-right: 9px;
+  box-shadow: 0 0 12px var(--salamander);
+}
+
+.hero h1 {
+  font-size: clamp(52px, 6.1vw, 88px);
+  line-height: .99;
+  letter-spacing: -.075em;
+  margin: 0;
+  font-weight: 600;
+}
+
+.outlined {
+  color: transparent;
+  -webkit-text-stroke: 1px #f2e4d8;
+}
+
+.hero-description {
+  max-width: 510px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 30px 0 28px;
+}
+
+.hero-description strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 30px;
+  padding: 15px 19px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.button-primary {
+  background: var(--salamander);
+  color: #17110d;
+}
+
+.button-primary:hover {
+  box-shadow: 0 6px 20px var(--salamander-glow);
+  transform: translateY(-2px);
+}
+
+.button-primary span { font-size: 18px; }
+
+.text-link {
+  color: var(--text);
+  font: 11px var(--mono);
+  text-decoration: none;
+  border-bottom: 1px solid #664e3e;
+  padding-bottom: 7px;
+}
+
+.text-link span {
+  color: var(--salamander);
+  margin-left: 9px;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 73px;
+  color: #9e8879;
+  font: 9px var(--mono);
+  letter-spacing: .08em;
+}
+
+.hero-meta i {
+  width: 3px;
+  height: 3px;
+  background: var(--salamander);
+  border-radius: 50%;
+}
+
+/* Contenedor de tu imagen destacada (test.jpg) */
+.hero-art {
+  height: 460px;
+  position: relative;
+  background-color: var(--panel);
+  border: 1px solid #4d3527;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.hero-featured-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Sutil viñeta oscura en los bordes para que las tarjetas flotantes resalten bien */
+.hero-art::after {
+  content: "";
+  position: absolute;
